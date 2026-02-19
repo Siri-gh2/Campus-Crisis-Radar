@@ -4,6 +4,8 @@ import ToggleView from "./components/ToggleView";
 import ReportForm from "./components/student/ReportForm";
 import IssueList from "./components/common/IssueList";
 import EmployeeDashboard from "./components/employee/EmployeeDashboard";
+import StudentIssueList from "./components/student/StudentIssueList";
+
 
 function App() {
   return (
@@ -20,11 +22,11 @@ function App() {
     <>
       <h2>Student Dashboard</h2>
       <ReportForm />
-      <h3>My Issue Status</h3>
-      <IssueList />
+      <StudentIssueList />
     </>
   }
 />
+
 
 
         {/* Admin */}
