@@ -1,4 +1,4 @@
-import { doc, updateDoc } from "firebase/firestore";
+import { doc, updateDoc, serverTimestamp } from "firebase/firestore";
 import { db } from "../../firebase";
 import { DEPARTMENTS } from "../../constants";
 
@@ -13,6 +13,7 @@ function AssignIssue({ issueId, currentAssignedTo }) {
       await updateDoc(issueRef, {
         assignedTo: department,
         status: "In Progress",
+        assignedAt: serverTimestamp(),
       });
     } catch (err) {
       console.error("Assignment failed", err);
@@ -20,14 +21,52 @@ function AssignIssue({ issueId, currentAssignedTo }) {
   };
 
   return (
-    <select value={currentAssignedTo || ""} onChange={handleAssign}>
-      <option value="">Assign Department</option>
-      {DEPARTMENTS.map((dept) => (
-        <option key={dept} value={dept}>
-          {dept}
-        </option>
-      ))}
-    </select>
+    <div style={{ marginTop: "12px" }}>
+      <label
+        style={{
+          fontSize: "13px",
+          fontWeight: "500",
+          display: "block",
+          marginBottom: "6px",
+          color: "#374151",
+        }}
+      >
+        Assign Department
+      </label>
+
+      <select
+        value={currentAssignedTo || ""}
+        onChange={handleAssign}
+        style={{
+          width: "100%",
+          padding: "8px 10px",
+          borderRadius: "8px",
+          border: "1px solid #d1d5db",
+          fontSize: "13px",
+          backgroundColor: "#ffffff",
+          cursor: "pointer",
+        }}
+      >
+        <option value="">Select Department</option>
+        {DEPARTMENTS.map((dept) => (
+          <option key={dept} value={dept}>
+            {dept}
+          </option>
+        ))}
+      </select>
+
+      {currentAssignedTo && (
+        <p
+          style={{
+            fontSize: "12px",
+            marginTop: "6px",
+            color: "#16a34a",
+          }}
+        >
+          Assigned to: {currentAssignedTo}
+        </p>
+      )}
+    </div>
   );
 }
 
